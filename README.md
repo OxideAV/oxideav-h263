@@ -719,7 +719,7 @@ assert_eq!((frame.luma_width, frame.luma_height), (176, 144));
 let next = decode_picture(
     &p_bytes,
     Some(&frame),
-    DecodeOptions { deblock: true, ..DecodeOptions::default() },
+    DecodeOptions::default().with_deblock(true),
 )?;
 # Ok::<(), Box<dyn std::error::Error>>(())
 ```
